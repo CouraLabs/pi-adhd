@@ -49,7 +49,7 @@ class PlanCallComponent implements Component {
 		const heading = `${theme.fg("toolTitle", theme.bold("Plan"))}${status}`;
 
 		const body = this.plan.replace(/\r\n?/g, "\n").trimEnd();
-		if (body.trim() === "") return new Text(heading, 0, 0).render(width);
+		if (body.trim() === "") return [...new Text(heading, 0, 0).render(width)];
 
 		const lines = new Text(theme.fg("toolOutput", body), 0, 0).render(width);
 		const max = this.expanded ? lines.length : PLAN_PREVIEW_LINES;

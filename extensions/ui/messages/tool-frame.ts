@@ -104,7 +104,7 @@ function isBlankRow(line: string): boolean {
 	return stripStyling(line).trim() === "";
 }
 
-function trimBlankEdges(lines: string[]): string[] {
+function trimBlankEdges(lines: readonly string[]): string[] {
 	let start = 0;
 	let end = lines.length;
 	while (start < end && isBlankRow(lines[start])) start++;

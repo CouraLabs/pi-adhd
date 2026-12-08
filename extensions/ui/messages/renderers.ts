@@ -145,7 +145,7 @@ function expandKey(): string {
 		.join("/");
 }
 
-function collapseEditRows(rows: string[], theme: Theme): string[] {
+function collapseEditRows(rows: readonly string[], theme: Theme): string[] {
 	const [header, ...body] = rows;
 	let hidden = 0;
 	const kept = body.filter((row) => {
@@ -179,8 +179,8 @@ class EditBody implements Component {
 	}
 
 	render(width: number): string[] {
-		const rows = this.inner?.render(width) ?? [];
-		if (!this.collapsed || !this.theme || rows.length <= 1) return rows;
+		const rows: readonly string[] = this.inner?.render(width) ?? [];
+		if (!this.collapsed || !this.theme || rows.length <= 1) return [...rows];
 		return collapseEditRows(rows, this.theme);
 	}
 
